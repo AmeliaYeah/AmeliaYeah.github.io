@@ -8,7 +8,7 @@
 @media print {
   body, main, html, header {
     animation: none !important;
-    background: #1a1a1a !important;
+    background-color: var(--bg-color) !important;
     background-image: none !important;
     position: static !important;
   }
