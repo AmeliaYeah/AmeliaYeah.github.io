@@ -8,10 +8,42 @@
 @media print {
   body, main, html, header {
     animation: none !important;
-    background: #1a1a1a !important; /* pick a static color matching your theme */
+    background: #1a1a1a !important;
     background-image: none !important;
-    position: static !important; /* fixes the fixed-positioning issue too */
+    position: static !important;
   }
+  
+  body::before {
+    content: "💖 https://blog.kittycar.online :3 💖";
+    display: block;
+    font-weight: bold;
+    text-align: center;
+    font-size: 32px;
+  }
+
+  #content,
+  #single-post {
+    display: block !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #sidebar {
+    display: none !important;
+  }
+
+  #single-post > article {
+    width: 100% !important;
+  }
+
+  .table-of-contents {
+    display: none !important;
+  }
+}
+
+@page {
+  margin: 10px;
 }
 
 * {
