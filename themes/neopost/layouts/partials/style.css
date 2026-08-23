@@ -5,8 +5,20 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap');
 
+@media print {
+  body, main, html, header {
+    animation: none !important;
+    background: #1a1a1a !important; /* pick a static color matching your theme */
+    background-image: none !important;
+    position: static !important; /* fixes the fixed-positioning issue too */
+  }
+}
+
 * {
-    box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+   print-color-adjust: exact !important;
+   color-adjust: exact !important;
+  box-sizing:border-box
 }
 
 a,li,p,h1,h2,h3,h4,h5,h6 {
