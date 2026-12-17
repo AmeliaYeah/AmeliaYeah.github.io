@@ -34,37 +34,35 @@ The radio wave itself is a **Carrier Wave**. As in, it is meant to carry informa
 
 Think of the carrier wave like a slide, and the information as someone sliding down on it. The slide is stable enough for them to use the slide, and go from point A to point B.
 
-#### Modulation
+#### What is a Radio Wave?
 
-There are three ways to utilize modulation. To convey the differences between them, I will use the analogy of knocking on someone's door. Do note that bit assignments are arbitrary; it does not *have* to be the assignments I put here.
-1. Amplitude
-	1. This denotes how *powerful* a wave is.
-	1. For the analogy:
-		1. High amplitude (1 bit): Knocking with a sledgehammer (powerful)
-		1. Low amplitude (0 bit): Knocking with your hands (less powerful)
-1. Frequency
-	1. This denotes how *frequent* a wave is.
-	1. For the analogy:
-		1. High frequency (1 bit): Knocking on the door quickly
-		1. Low frequency (0 bit): Knocking on the door slowly
-1. Phasing (with one wave)
-	1. This one is a bit less simple.
-	1. A wave is segmented into "cycles". For example, look at this example image of a wave (made using my epic design skillz)
-		1. ![wave](wave.png)
-	1. Phasing, atleast for a single wave, dictates how each cycle looks.
-	1. For one bit, the wave cycle is normal. For another, a cycle is flipped.
-	1. Let's showcase this in the analogy.
-		1. Imagine you knocking in a pattern, where you knock with your knuckles, then you knock with your open palm.
-		1. Regular pattern (1 bit): **Knuckles** -> **Palm**
-		1. Flipped pattern (0 bit): **Palm** -> **Knuckles**
+To preface, it's important to know what a wave really is. We all see it represented by that classic little squiggle (a wave). It goes up, it goes to the middle, then it goes down. Rinse and repeat.
 
-It's also important to know that these can carry more than just a single bit. I just used "high vs low" to explain the general idea.
+But...what actually *is* it? This is kind of an abstract depiction, really. What does it actually represent?
+
+I will try not to go in *too much* detail, both for the sake of post length, and because I don't have a PhD in any field relevant to this.
+
+Anyway, let's first look at a sound wave. A sound wave is simple enough, you make a vibration, and the vast amount of air molecules vibrate in response. They, in turn, carry that vibration along some distance, with it gradually decreasing in intensity overtime. It is akin to throwing a rock into the water and watching the ripples, hence, sound *wave*.
+
+But what about light waves (since radio waves are a form of light)?
+
+Well, they essentially function the same to a sound wave, except instead of *air* transmitting a wave, it is an electromagnetic field.
+
+An electromagnetic field is essentially a fundemental property of the universe. At each point in the universe, there exists an arrow. Positively charged particles are pushed in the direction of such arrow, and negative charges are pushed in the opposite direction.
+
+Light waves are just the distrubances in such electromagnetic field, where in the path of the light wave, each point's arrow oscillates. It has a force in one direction, then in the middle it has no force, and it goes in the other direction. Rinse and repeat.
+
+*Frequency* denotes how quickly the oscillation occurs, and *Amplitude* denotes how strong each push is. The further a disturbance spreads out, the less force you get in one specific direction.
+
+High amplitude waves (radio) has more force at each point, so as it spreads out and thins out in a specific direction, it has more energy to give up. This means it can go for longer distances. Low amplitude waves, in contrast, have less force, so the distance is shorter.
+
+So, yeah. That's basically what a radio wave actually is: a disturbance in the electromagnetic field, which can enact force upon particles in its path. Creating encoded disturbances with a transmitter can have this disturbance be used to transmit data toward a receiver.
 
 #### QAM
 
-Satellites use something known as **QAM**. I won't go into this because I'm probably wrong and it's also a whole other can of worms.
+Satellites use something known as **QAM**. It essentially works by combining Amplitude modulation with Phasing modulation.
 
-Essentially, two waves are sent out, the **I/Q** waves. These waves are combined into one, and decoded by the receiver.
+First, two waves are sent out, the **I/Q** waves.
 
 Knowing `theta` represents how far along a current wave cycle is (0=start, 180=middle, 360=end), the waves are defined as follows:
 1. **I Wave** == `cos(theta)` = `sin(theta + 90deg)`
@@ -74,11 +72,17 @@ With `A1` being the amplitude modifier for the **I Wave**, and `A2` being the am
 
 **Transmitted Wave** == `A1*cos(theta) + A2*sin(theta)`
 
-You can then as the receiver, essentially, extract the **I Wave** (and the amplitude multiplier) by multiplying this transmitted wave by `cos(theta)` (or `sin(theta)` for the **Q Wave**)
+You can then as the receiver extract the **I Wave** by multiplying this transmitted wave by `cos(theta)` (or `sin(theta)` for the **Q Wave**)
 
-### TBD
+From that, the receiver now knows the amplitude multiplier of either wave, which is used to convey data.
+
+### What data is actually sent?
+
+
 
 ## Sources to learn more than I covered
 
 1. [NASA](https://www.nasa.gov/smallsat-institute/sst-soa/soa-communications/#9.2.1)
 1. [CCSDS](https://ccsds.org/Pubs/133x0b2e2.pdf)
+
+1. [Wikipedia - Electromagnetic Field](https://en.wikipedia.org/wiki/Electromagnetic_field)
