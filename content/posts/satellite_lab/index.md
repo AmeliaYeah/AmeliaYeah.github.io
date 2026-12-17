@@ -56,7 +56,7 @@ Light waves are just the distrubances in such electromagnetic field, where in th
 
 High amplitude waves (radio) has more force at each point, so as it spreads out and thins out in a specific direction, it has more energy to give up. This means it can go for longer distances. Low amplitude waves, in contrast, have less force, so the distance is shorter.
 
-So, yeah. That's basically what a radio wave actually is: a disturbance in the electromagnetic field, which can enact force upon particles in its path. Creating encoded disturbances with a transmitter can have this disturbance be used to transmit data toward a receiver.
+So, yeah. That's basically what a radio wave actually is: a disturbance in the electromagnetic field, which can enact force upon particles in its path. Creating encoded disturbances via a transmitter can have this disturbance be used to transmit information.
 
 #### QAM
 
@@ -78,7 +78,9 @@ From that, the receiver now knows the amplitude multiplier of either wave, which
 
 ### What data is actually sent?
 
+Now we get to the part that actually matters. We know *how* to send data, but what data do we actually send?
 
+Satellites, usually, use something known as **CCSDS**. 
 
 ## Sources to learn more than I covered
 
@@ -86,3 +88,5 @@ From that, the receiver now knows the amplitude multiplier of either wave, which
 1. [CCSDS](https://ccsds.org/Pubs/133x0b2e2.pdf)
 
 1. [Wikipedia - Electromagnetic Field](https://en.wikipedia.org/wiki/Electromagnetic_field)
+
+1. [CCSDS.py](https://docs.ccsdspy.org/en/latest/user-guide/ccsds.html)
